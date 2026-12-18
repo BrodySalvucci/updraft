@@ -1,8 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png">
-    <img src="assets/hero-light.png" alt="Updraft. Say it. It's already happening." width="100%">
-  </picture>
+  <img src="assets/hero.png" alt="Updraft. Say it. It's already happening." width="100%">
 </p>
 
 <p align="center">
@@ -19,37 +16,28 @@ Most assistants wait for you to finish, think it over, then begin. Updraft begin
 Ask it to open an app and the app is open before you reach the end of the sentence. Change your mind halfway through and it changes course. When you're done, and only then, it answers out loud.
 
 <p align="center">
-  <img src="assets/demo.gif" alt="Illustration: a spoken request for a packing list, with the note being written while the sentence is still being said" width="86%">
+  <img src="assets/demo.gif" alt="A spoken request for a packing list is written out as each item is said, then a map is fetched and the campsite circled" width="86%">
   <br>
-  <sub>An illustration of how a request unfolds.</sub>
+  <sub>From the <a href="film-animated/demo/out/updraft-demo.mp4">29-second film</a>, which has sound. Sequences simulated.</sub>
 </p>
 
 ## It works beside you
 
 Updraft has its own cursor. It clicks and types straight into the app it's working in, so your mouse stays yours and you can carry on with something else.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/pointer-dark.png">
-  <img src="assets/pointer-light.png" alt="Two windows side by side: you writing in one, Updraft ticking off a list in the other, each with its own cursor" width="100%">
-</picture>
+<img src="assets/pointer.png" alt="Two windows side by side: Updraft finishing a packing list with its orange cursor, and you writing in the other with your own" width="100%">
 
 ## It shows you
 
 Ask how something works and Updraft draws on your screen: a circle around the right button, an arrow to the next step, or a whole diagram on a clean sheet. The rest of the time, all you see is a small arch and a cursor.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/sketch-dark.png">
-  <img src="assets/sketch-light.png" alt="A hand-drawn style diagram: seed, seedling, tree" width="100%">
-</picture>
+<img src="assets/sketch.png" alt="A map with a hand-drawn circle around the campsite" width="100%">
 
 ## It asks first
 
 Sending, deleting, buying, changing accounts and running commands all wait for your click. Updraft can't press its own Allow button.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/approval-dark.png">
-  <img src="assets/approval-light.png" alt="An approval card reading: Ready to send. Send 'Running ten minutes late' to Sam in Messages. Don't do it, or Allow once." width="100%">
-</picture>
+<img src="assets/approval.png" alt="An approval card reading: Ready to send. Send 'Leaving at nine, bring a hat!' to Nora. Don't do it, or Allow once. Your own cursor is on Allow once; Updraft's waits to one side." width="100%">
 
 ## What you can say
 
@@ -114,7 +102,8 @@ Three things make it feel quick:
 | `Screen.swift` | The live screen stream |
 | `Microphone.swift`, `Voice.swift`, `Kokoro.swift` | Hearing, turn-taking and speaking |
 | `Views.swift` | The arch, the cursor and the drawings |
-| `Artwork.swift` | Every picture on this page, drawn from the app's own shapes |
+| `Artwork.swift` | An earlier set of page pictures, drawn from the app's own shapes |
+| `film-animated/` | The films, and every picture on this page (`demo/build.sh` remakes them) |
 
 Run the quick checks with `Updraft.app/Contents/MacOS/Updraft --check`. It makes one small request to Claude.
 

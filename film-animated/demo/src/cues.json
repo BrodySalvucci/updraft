@@ -1,0 +1,22 @@
+{
+ "duration": 29.0, "bpm": 120,
+ "voice": [
+  {"id":"list","who":"person","at":0.5,"text":"Start a packing list."},
+  {"id":"tent","who":"person","at":2.0,"text":"Tent."},
+  {"id":"torch","who":"person","at":2.5,"text":"Torch."},
+  {"id":"marsh","who":"person","at":3.0,"text":"Marshmallows!"},
+  {"id":"two","who":"person","at":3.95,"text":"Actually, make that two bags."},
+  {"id":"map","who":"person","at":5.45,"text":"Put the map next to it."},
+  {"id":"circle","who":"person","at":7.4,"text":"And circle the campsite."},
+  {"id":"nora","who":"person","at":9.2,"text":"Message Nora."},
+  {"id":"nine","who":"person","at":10.1,"text":"Leaving at nine, bring a hat!"},
+  {"id":"tell","who":"person","at":15.0,"text":"Tell me when that download’s done."},
+  {"id":"done","who":"updraft","at":18.2,"text":"Download’s done!"},
+  {"id":"set","who":"updraft","at":19.75,"text":"You’re all set."}
+ ],
+ "dive":[0.95,1.6], "listWin":1.5, "title":1.6, "items":[2.0,2.5,3.0], "edit":4.6,
+ "dash":[5.7,6.4], "grab":6.5, "snap":7.5, "circle":[8.25,8.95],
+ "toNora":[9.2,9.85], "msgWin":10.0, "type":10.25, "card":11.75, "stop":12.0, "wait":12.3, "click":14.0,
+ "plane":[14.15,15.6], "dlWin":16.0, "ride":[16.1,18.0], "full":18.0,
+ "reveal":[18.9,20.0], "suck":[21.2,22.0], "impact":22.0, "name":22.05, "say":23.0, "its":24.0, "small":25.0, "last":26.0
+}
