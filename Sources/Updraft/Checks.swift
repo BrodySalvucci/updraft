@@ -13,10 +13,18 @@ enum Checks {
             guard let t = r.nsImage?.tiffRepresentation, let png = NSBitmapImageRep(data: t)?.representation(using: .png, properties: [:]) else { return }
             try? png.write(to: URL(fileURLWithPath: folder).appendingPathComponent(name))
         }
+        // The icon, in the look of the film: the clay arch on a sheet of peach paper, with warm air rising behind it.
+        let tile = RoundedRectangle(cornerRadius: 185, style: .continuous)
         let icon = ZStack {
-            RoundedRectangle(cornerRadius: 185, style: .continuous).fill(Color(red: 0.973, green: 0.953, blue: 0.914))
-                .overlay(RoundedRectangle(cornerRadius: 185, style: .continuous).strokeBorder(Color(red: 0.867, green: 0.824, blue: 0.745), lineWidth: 6)).frame(width: 824, height: 824)
-            Mark(color: Color(red: 0.725, green: 0.325, blue: 0.184)).frame(width: 500, height: 500)
+            tile.fill(Color(red: 0.941, green: 0.710, blue: 0.561))
+                .overlay(Canvas { g, size in
+                    for i in 0..<6 {
+                        var p = Path(); let x = size.width * (0.08 + 0.17 * Double(i))
+                        for k in 0...40 { let u = Double(k) / 40, q = CGPoint(x: x + 46 * sin(u * 5 + Double(i) * 0.7) + 90 * u, y: size.height * (1.05 - 1.1 * u)); k == 0 ? p.move(to: q) : p.addLine(to: q) }
+                        g.stroke(p, with: .color(.white.opacity(0.2)), style: StrokeStyle(lineWidth: 18 + 12 * sin(Double(i) * 2.1), lineCap: .round))
+                    }
+                }).clipShape(tile).frame(width: 824, height: 824)
+            Hearth().scaleEffect(8.4).shadow(color: Color(red: 0.36, green: 0.14, blue: 0.06).opacity(0.3), radius: 26, y: 16)
         }.frame(width: 1024, height: 1024)
         save(icon, "icon.png", scale: 1)
         save(VStack(spacing: 0) {
@@ -401,5 +409,16 @@ enum Checks {
         }
         out("\(drawn > 0 && drawn >= shown - 1 ? "PASS" : "FAIL") pointer set in \(shown) of \(total) samples while working, drawn in \(drawn)")
         out("END")
+    }
+
+    /// Saves a spoken line: `Updraft --speak <voice> <file.wav> "text"`.
+    static func speak(voice: String, to path: String, text: String) async {
+        let k = Kokoro(); await k.load()
+        guard let x = try? await k.samples(text, voice: voice), let f = AVAudioFormat(standardFormatWithSampleRate: 24_000, channels: 1),
+              let b = AVAudioPCMBuffer(pcmFormat: f, frameCapacity: AVAudioFrameCount(x.count)) else { print("failed \(k.state)"); exit(1) }
+        b.frameLength = AVAudioFrameCount(x.count)
+        x.withUnsafeBufferPointer { b.floatChannelData![0].update(from: $0.baseAddress!, count: x.count) }
+        do { try AVAudioFile(forWriting: URL(fileURLWithPath: path), settings: f.settings).write(from: b) } catch { print(error); exit(1) }
+        print(String(format: "%.2f s", Double(x.count) / 24_000)); exit(0)
     }
 }
