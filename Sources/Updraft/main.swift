@@ -165,6 +165,7 @@ let args = CommandLine.arguments
 MainActor.assumeIsolated {
     let app = NSApplication.shared
     if args.count > 2, args[1] == "--render" { Checks.render(to: args[2]); exit(0) }
+    if args.count > 4, args[1] == "--speak" { Task { await Checks.speak(voice: args[2], to: args[3], text: args[4]) }; app.run() }
     if args.count > 2, args[1] == "--artwork" { Artwork.make(in: args[2]); exit(0) }
     if args.contains("--check") { Checks.run(); app.run() }
     let d = AppDelegate()

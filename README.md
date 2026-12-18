@@ -102,6 +102,7 @@ Three things make it feel quick:
 | `Screen.swift` | The live screen stream |
 | `Microphone.swift`, `Voice.swift`, `Kokoro.swift` | Hearing, turn-taking and speaking |
 | `Views.swift` | The arch, the cursor and the drawings |
+| `Checks.swift` | The quick checks, the app icon, and saving a spoken line to a file |
 | `Artwork.swift` | An earlier set of page pictures, drawn from the app's own shapes |
 | `film-animated/` | The films, and every picture on this page (`demo/build.sh` remakes them) |
 
